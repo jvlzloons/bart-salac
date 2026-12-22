@@ -359,7 +359,7 @@ h2 {
 }
 
 /* Experience and education ledger */
-.ledger li {
+.ledger > li {
   display: grid;
   grid-template-columns: 8.5rem minmax(0, 1fr);
   gap: 0.25rem 1.5rem;
@@ -367,11 +367,11 @@ h2 {
   border-bottom: 1px solid var(--line);
 }
 
-.ledger li:first-child {
+.ledger > li:first-child {
   padding-top: 0;
 }
 
-.ledger li:last-child {
+.ledger > li:last-child {
   border-bottom: 0;
   padding-bottom: 0;
 }
@@ -540,7 +540,7 @@ h3 {
     gap: 0.9rem;
   }
 
-  .ledger li {
+  .ledger > li {
     grid-template-columns: minmax(0, 1fr);
   }
 
