@@ -1,6 +1,8 @@
 /* Gradient blinds background.
    Plain-JavaScript port of the GradientBlinds component from React Bits
    (https://reactbits.dev), so the site needs no React and no build step.
+   The cursor does not affect it: the light stays fixed and the blinds only
+   sway gently on their own.
    Usage: <div data-gradient-blinds><canvas aria-hidden="true"></canvas></div> */
 (function () {
   'use strict';
@@ -10,9 +12,9 @@
     angle: 20,
     blindCount: 16,
     blindMinWidth: 60,
-    spotlightRadius: 0.5,
+    spotlightRadius: 1.5,
     spotlightSoftness: 1,
-    spotlightOpacity: 0.55,
+    spotlightOpacity: 0.6,
     lightColor: '#4cc4b8',
     shineDirection: 'left',
     shine: 0.4,
@@ -20,9 +22,9 @@
     glow: 0.4,
     sway: 0.35,
     speed: 1,
-    hoverTilt: 0.6,
-    clickEffect: 'ripple',
-    idle: 'drift',
+    hoverTilt: 0,
+    clickEffect: 'none',
+    idle: 'center',
     perspective: 0,
     gradientSpeed: 0,
     mirrorGradient: false,
@@ -432,38 +434,6 @@ void main() {
             (s.idle === 'drift' && !pointer.inside)));
       if (active) raf = requestAnimationFrame(frame);
     }
-
-    function locate(event) {
-      var rect = container.getBoundingClientRect();
-      var x = event.clientX - rect.left;
-      var y = event.clientY - rect.top;
-      return { x: x, y: y, inside: x >= 0 && y >= 0 && x <= rect.width && y <= rect.height };
-    }
-
-    window.addEventListener('pointermove', function (event) {
-      var p = locate(event);
-      pointer.x = p.x;
-      pointer.y = p.y;
-      pointer.inside = p.inside;
-      if (p.inside) wake();
-    }, { passive: true });
-
-    window.addEventListener('pointerdown', function (event) {
-      var p = locate(event);
-      if (!p.inside || reduce || s.clickEffect !== 'ripple') return;
-      var o = waveIndex * 4;
-      waves[o] = p.x * view.ratio;
-      waves[o + 1] = (view.height - p.y) * view.ratio;
-      waves[o + 2] = time;
-      waves[o + 3] = 1;
-      waveIndex = (waveIndex + 1) % MAX_WAVES;
-      wake();
-    }, { passive: true });
-
-    document.documentElement.addEventListener('pointerleave', function () {
-      pointer.inside = false;
-      wake();
-    });
 
     document.addEventListener('visibilitychange', function () {
       last = 0;
