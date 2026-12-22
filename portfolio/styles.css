@@ -2,36 +2,22 @@
    left column, content in a wide right one; the hero pairs the name with a
    framed portrait offset by a sun-yellow block. */
 :root {
-  --paper: #f3f6f5;
-  --surface: #ffffff;
-  --ink: #10292d;
-  --muted: #536b6e;
-  --line: #d3dedc;
-  --sea: #0a6f6b;
-  --sea-deep: #0b3d40;
+  --paper: #061214;
+  --surface: rgba(14, 36, 38, 0.72);
+  --ink: #e9f1ef;
+  --muted: #a5bab7;
+  --line: rgba(160, 205, 198, 0.2);
+  --green: #0a6f6b; /* the brand green; the background runs from this to black */
+  --sea: #4cc4b8; /* lighter tint of the green, for text and buttons on dark */
+  --sea-deep: rgba(3, 12, 13, 0.82);
   --sun: #f4b93a;
-  --on-sea: #f3f6f5;
+  --on-sea: #e9f1ef;
+  --veil: rgba(5, 16, 18, 0.7);
 
   --display: "Space Grotesk", "Trebuchet MS", "Segoe UI", sans-serif;
   --body: "Manrope", "Segoe UI", system-ui, -apple-system, sans-serif;
 
-  color-scheme: light;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --paper: #0b1d20;
-    --surface: #12292c;
-    --ink: #e8f0ee;
-    --muted: #9db3b1;
-    --line: #24433f;
-    --sea: #4cc4b8;
-    --sea-deep: #071517;
-    --sun: #f4b93a;
-    --on-sea: #e8f0ee;
-
-    color-scheme: dark;
-  }
+  color-scheme: dark;
 }
 
 *,
@@ -53,6 +39,34 @@ body {
   font-size: 1.0625rem;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
+}
+
+/* Animated gradient blinds, fixed behind the whole page. The CSS gradient
+   shows through wherever the blinds are dark, and on its own if WebGL is
+   unavailable. */
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  background: linear-gradient(110deg, var(--green) 0%, #04302f 38%, #000000 100%);
+}
+
+.backdrop canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  mix-blend-mode: lighten;
+}
+
+/* Darkens the backdrop a little so text stays readable over the light. */
+.backdrop::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(2, 10, 11, 0.35);
 }
 
 img {
@@ -121,7 +135,7 @@ a {
   position: sticky;
   top: 0;
   z-index: 10;
-  background: color-mix(in srgb, var(--paper) 88%, transparent);
+  background: rgba(4, 14, 15, 0.78);
   backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--line);
 }
@@ -303,6 +317,7 @@ h1 {
 /* Content bands */
 .band {
   padding-block: clamp(2.5rem, 6vw, 4rem);
+  background: var(--veil);
   border-top: 1px solid var(--line);
 }
 
