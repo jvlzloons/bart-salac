@@ -12,8 +12,8 @@
   --sun: #f4b93a;
   --on-sea: #f3f6f5;
 
-  --display: "Bricolage Grotesque", "Trebuchet MS", "Segoe UI", sans-serif;
-  --body: "Figtree", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --display: "Space Grotesk", "Trebuchet MS", "Segoe UI", sans-serif;
+  --body: "Manrope", "Segoe UI", system-ui, -apple-system, sans-serif;
 
   color-scheme: light;
 }
@@ -202,7 +202,7 @@ a {
 
 h1 {
   font-size: clamp(2.6rem, 7vw, 4.75rem);
-  font-weight: 800;
+  font-weight: 700;
   line-height: 0.98;
   letter-spacing: -0.03em;
 }
@@ -427,7 +427,7 @@ h3 {
 
 .contact h2 {
   font-size: clamp(2rem, 5vw, 3rem);
-  font-weight: 800;
+  font-weight: 700;
   letter-spacing: -0.025em;
 }
 
