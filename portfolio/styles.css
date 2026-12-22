@@ -304,6 +304,9 @@ h1 {
 
 .portrait img {
   width: 100%;
+  /* Source photo is slightly squished; show it about 10% taller. */
+  aspect-ratio: 392 / 506;
+  object-fit: fill;
   background: #ffffff;
   border-radius: 1.5rem;
   border: 1px solid var(--line);
