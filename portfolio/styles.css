@@ -558,3 +558,27 @@ h3 {
     transition: none;
   }
 }
+
+/* Role descriptions */
+.duties {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  max-width: 62ch;
+  margin-top: 0.85rem;
+}
+
+.duties li {
+  position: relative;
+  padding-left: 1.25rem;
+}
+
+.duties li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.65em;
+  width: 0.5rem;
+  height: 2px;
+  background: var(--sun);
+}
