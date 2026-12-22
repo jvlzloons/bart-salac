@@ -143,18 +143,6 @@ a {
   font-weight: 700;
 }
 
-.brand-mark {
-  display: grid;
-  place-items: center;
-  width: 2.1rem;
-  height: 2.1rem;
-  background: var(--sea);
-  color: var(--paper);
-  border-radius: 8px;
-  font-size: 0.85rem;
-  letter-spacing: 0.02em;
-}
-
 .topbar nav {
   display: flex;
   align-items: center;
@@ -220,7 +208,7 @@ h1 {
 }
 
 .lede {
-  max-width: 30ch;
+  max-width: 34ch;
   font-size: clamp(1.15rem, 2.2vw, 1.4rem);
   line-height: 1.45;
   color: var(--muted);
@@ -357,7 +345,7 @@ h2 {
   letter-spacing: -0.01em;
 }
 
-.prose p + p {
+.prose p:not(.about-lead) {
   color: var(--muted);
 }
 
@@ -405,24 +393,22 @@ h3 {
 }
 
 .skills li {
-  position: relative;
-  padding: 0.95rem 1.1rem 0.95rem 2.6rem;
+  padding: 1.1rem 1.2rem;
   background: var(--surface);
   border: 1px solid var(--line);
+  border-left: 4px solid var(--sea);
   border-radius: 0.75rem;
-  font-weight: 500;
-  line-height: 1.35;
 }
 
-.skills li::before {
-  content: "";
-  position: absolute;
-  left: 1.1rem;
-  top: 1.35rem;
-  width: 0.7rem;
-  height: 0.7rem;
-  background: var(--sea);
-  border-radius: 50%;
+.skills h3 {
+  font-size: 1.1rem;
+}
+
+.skills p {
+  margin-top: 0.3rem;
+  color: var(--muted);
+  font-size: 0.98rem;
+  line-height: 1.45;
 }
 
 /* Contact */
@@ -584,4 +570,37 @@ h3 {
   width: 0.5rem;
   height: 2px;
   background: var(--sun);
+}
+
+/* Employer logos */
+.role-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+}
+
+.logo {
+  display: grid;
+  place-items: center;
+  flex: none;
+  padding: 0.6rem 0.85rem;
+  border-radius: 0.75rem;
+  border: 1px solid var(--line);
+}
+
+.logo img {
+  width: auto;
+  height: 2.5rem;
+}
+
+/* Each logo sits on the background it was drawn for. */
+.logo-ece {
+  background: #ffffff;
+}
+
+.logo-vortex {
+  background: #1d7f7b;
+  padding: 0.6rem 0.8rem;
 }
