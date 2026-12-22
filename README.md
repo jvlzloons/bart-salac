@@ -1,3 +1,3 @@
-# odin-recipes
+# Bart Allyn V. Salac — portfolio
 
-I hope I can make a web app after this.
+Single-page portfolio site. Plain HTML, CSS and JavaScript with no build step, so it deploys as-is on GitHub Pages or Vercel.
